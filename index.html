@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rohan ❤️ Melina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ffb3c6,#ffe5ec);
+    font-family:'Comic Sans MS',cursive;
+    overflow:hidden;
+    text-align:center;
+}
+h1{
+    margin-top:20px;
+    font-size:2.5rem;
+    color:#c9184a;
+}
+.names{
+    font-size:1.6rem;
+    color:#9d0208;
+}
+.scene{
+    position:relative;
+    margin-top:30px;
+}
+.chibi{
+    width:140px;
+    display:inline-block;
+    transition:all .6s ease;
+}
+.kiss .boy{
+    transform:translateX(20px);
+}
+.kiss .girl{
+    transform:translateX(-20px);
+}
+.speech{
+    position:absolute;
+    background:white;
+    padding:10px 14px;
+    border-radius:20px;
+    font-size:1rem;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.boySpeech{left:20%; top:-10px;}
+.girlSpeech{right:20%; top:-10px;}
+
+.buttons{
+    position:relative;
+    height:150px;
+    margin-top:40px;
+}
+button{
+    padding:14px 28px;
+    font-size:1.3rem;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    position:absolute;
+    transition:.3s;
+}
+#yes{
+    background:#ff4d6d;
+    color:white;
+    left:35%;
+}
+#no{
+    background:#adb5bd;
+    color:white;
+    left:55%;
+}
+#msg{
+    display:none;
+    font-size:2rem;
+    margin-top:30px;
+    color:#b5179e;
+}
+
+/* Floating photo stickers */
+.sticker{
+    position:absolute;
+    width:60px;
+    animation:float 7s linear infinite;
+    pointer-events:none;
+}
+@keyframes float{
+    from{transform:translateY(100vh) scale(1);opacity:1}
+    to{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+/* Fireworks */
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+    from{opacity:1}
+    to{transform:scale(10);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💕</h1>
+<div class="names">Rohan ❤️ Melina</div>
+
+<div class="scene" id="scene">
+    <div class="speech boySpeech">Will you be mine? 🥺</div>
+    <div class="speech girlSpeech">Catch me if you can 😜</div>
+
+    <!-- Chibi Boy -->
+    <svg class="chibi boy" viewBox="0 0 100 140">
+        <circle cx="50" cy="35" r="25" fill="#ffd6a5"/>
+        <circle cx="42" cy="30" r="4"/>
+        <circle cx="58" cy="30" r="4"/>
+        <path d="M45 40 Q50 45 55 40" stroke="#000" fill="none"/>
+        <rect x="35" y="60" width="30" height="50" rx="10" fill="#74c0fc"/>
+    </svg>
+
+    <!-- Chibi Girl -->
+    <svg class="chibi girl" viewBox="0 0 100 140">
+        <circle cx="50" cy="35" r="25" fill="#ffccd5"/>
+        <circle cx="42" cy="30" r="4"/>
+        <circle cx="58" cy="30" r="4"/>
+        <path d="M45 42 Q50 48 55 42" stroke="#000" fill="none"/>
+        <rect x="35" y="60" width="30" height="50" rx="10" fill="#f783ac"/>
+    </svg>
+</div>
+
+<div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<div id="msg">I knew you would say YES 😘💘</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_3c5b4d85fd.mp3">
+</audio>
+
+<!-- Kiss Sound -->
+<audio id="kiss">
+<source src="https://cdn.pixabay.com/audio/2022/02/23/audio_7c1b8b67e5.mp3">
+</audio>
+
+<script>
+let scale=1;
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const msg=document.getElementById("msg");
+const kiss=document.getElementById("kiss");
+const scene=document.getElementById("scene");
+
+/* Stickers list */
+const stickers=[
+    "stickers/pic1.png",
+    "stickers/pic2.png",
+    "stickers/pic3.png"
+];
+
+/* NO button always runs away */
+noBtn.addEventListener("mouseover",()=>{
+    scale+=0.15;
+    yesBtn.style.transform=`scale(${scale})`;
+
+    noBtn.style.left=Math.random()*70+"%";
+    noBtn.style.top=Math.random()*60+"px";
+});
+
+/* YES click */
+yesBtn.addEventListener("click",()=>{
+    kiss.play();
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+    msg.style.display="block";
+    scene.classList.add("kiss");
+    fireworks();
+});
+
+/* Floating photo stickers */
+function floatingSticker(){
+    const img=document.createElement("img");
+    img.className="sticker";
+    img.src=stickers[Math.floor(Math.random()*stickers.length)];
+    img.style.left=Math.random()*90+"vw";
+    img.style.width=(40+Math.random()*30)+"px";
+    img.style.animationDuration=(5+Math.random()*4)+"s";
+    document.body.appendChild(img);
+    setTimeout(()=>img.remove(),8000);
+}
+setInterval(floatingSticker,700);
+
+/* Fireworks */
+function fireworks(){
+    for(let i=0;i<30;i++){
+        const f=document.createElement("div");
+        f.className="fire";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
